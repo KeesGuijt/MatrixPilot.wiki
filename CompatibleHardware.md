@@ -5,7 +5,7 @@ Here is a list of compatible and optional hardware that works with the UAVDevBoa
 
 **GPS Units**
   * [EM506A GPS](http://www.sparkfun.com/products/465) (Recommended)
-  * [MediaTek GPS](http://store.diydrones.com/MediaTek_MT3329_GPS_10Hz_Adapter_Basic_p/mt3329-02.htm) (Recommended, and very cheap!)
+  * [MediaTek GPS](http://store.diydrones.com/MediaTek_MT3329_GPS_10Hz_Adapter_Basic_p/mt3329-02.htm) 
   * [uBlox GS407 GPS](http://store.diydrones.com/GS407_U_Blox5_GPS_4Hz_p/spk-gps-gs407.htm)
 
 **Other Accessories**
