@@ -29,12 +29,6 @@ Note that starting with MatrixPilot 4.0, we no longer includes support for older
 Two entries using the UDB and MatrixPilot were in the winning 4 which were "tied" for the [the automatic takeoff and landing competition](http://diydrones.com/profiles/blogs/announcing-t3-2-round-two-the-autotakeoff-and-landing-round?id=705844%3ABlogPost%3A752867&page=2#comments). Congratulations to Phil Giacalone for a super automatic flight. In the previous competition for racing around a "figure of 8", Riccardo Kuebler came 2nd, and Phil Giacalone came 3rd. UDB MatrixPIlot took 5 of the top 12 places.
 
 
-**UDB4 available from SparkFun - Friday, October 21, 2011**
-
-The UAV Dev Board team are proud to announce availability of the next major revision of hardware from Sparkfun ([See Sparkfun site for details](http://www.sparkfun.com/products/10582)). Sparkfun also reviewed [some of the history](http://www.sparkfun.com/news/698) of the project.
-
-
-
 **[More News...](News)**
 
 
