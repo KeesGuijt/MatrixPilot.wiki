@@ -13,9 +13,9 @@ There is also a lively community that discusses this platform on the [DIY Drones
 
 
 ## News!
-**Helical Turns Prototype Branch ready in alpha testing - Wed 3 June 2015**
+**Helical Turns Prototype Branch Ready For Beta Testing - Wed 3 June 2015**
 
-Bill Premerlani has researched and implemented new mathematics for controlling a plane. It provides full "Fly By Wire" capability. The Maths is elegant and caters for any orientation. The new algorithm takes account of the required angle of attack and trim values with a feedforward mechanism that makes turns  sharp and accurate for both normal and inverted flight.The intention is to merge Helical Turns into trunk (master) over the coming months.
+Bill Premerlani has researched and implemented new mathematics for controlling a plane. Helical Turns provides full "Fly By Wire" capability. The Maths is elegant and caters for any orientation. The new algorithm takes account of the required angle of attack and trim values with a feedforward mechanism that makes turns sharp and accurate for both normal and inverted flight.The intention is to merge Helical Turns into trunk (master) over the coming months.
 
 **MatrixPilot 4.0 - Thursday, July 18, 2013**
 
