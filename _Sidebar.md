@@ -32,4 +32,6 @@
     1. **[STM32F4 Support](STM32Support)**
     1. **[Toolchain for STM32F4](STM32Toolchain)**
 
+**[Downloads](https://drive.google.com/folderview?id=0ByvTkVQo3tqXTWxEYS1UQXVvWkk&usp=sharing)**
+
 **[On DIY Drones](http://diydrones.com/page/uav-devboard)**
