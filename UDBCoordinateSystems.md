@@ -24,14 +24,14 @@ In the system used for UAV DevBoard, angles are defined using the mathematical c
 
 Some of the Z angles are shown in the previous figure, which are measured from the X axis. X and Y angles are not shown. Another way of describing how angles are measured is that angles follow the “right hand rule”. That is, if you take your right hand, and place your thumb in the direction of any axis, then your remaining fingers, when slightly clenched will point in the direction of a positive angle around that axis.
 
-<img src='http://gentlenav.googlecode.com/svn/wiki/images/righ_hand_small.jpg' width='100' height='100'>
+<img src='https://github.com/MatrixPilot/MatrixPilot/wiki/images/righ_hand_small.jpg' width='100' height='100'>
 
 This hand would need to be rotated down so that the thumb points downwards in line with the positive direction of the Z axis.<br>
 <br>
 <h2>AVIATION CONVENTION – EARTH</h2>
 
 
-<img src='http://gentlenav.googlecode.com/svn/wiki/images/udb_coords_fig2.jpg' />
+<img src='https://github.com/MatrixPilot/MatrixPilot/wiki/images/udb_coords_fig2.jpg' />
 
 <b>Aviation Convention – Earth</b> is exactly the same as <b>Aviation Convention – Plane</b>. It is just that the two coordinate systems move independently as the plane banks, turns, dives and “loops the loop” around the sky. The two coordinate systems can be related to each other by a mathematical “translation” of the origins of each coordinate system and by a rotation. The latter rotation is specified by the Direction Cosine Matrix, also known as “rmat” (rotation matrix) in the firmware of the UAV DevBoard. The <b>Aviation Convention – Plane</b> coordinate system coincides with the <b>Aviation Convention – Earth</b> coordinate system when the plane is located at the origin of the <b>Aviation Convention – Earth</b> coordinate system, pointing north, with the plane level with respect to both pitch and roll.<br>
 <br>
@@ -41,7 +41,7 @@ The mathematics of this approach is described in a document called Direction Cos
 
 This coordinate system is used by software within the UAV DevBoard to represent relative distances from where the plane’s computer was started up.  Using relative distances, allows the computer to save on memory and CPU cycles as the variables can then be sized as 16 bit variables, rather than 32 bit variables. (Note that 16 bit values mean that the computer can travel at most 2 to the power 15 <a href=''>the 16th bit  is the sign bit </a> i.e. 32768 meters or 20.36 miles from it’s origin before navigation variables will overflow. )<br>
 <br>
-<img src='http://gentlenav.googlecode.com/svn/wiki/images/udb_coords_fig3.jpg' />
+<img src='https://github.com/MatrixPilot/MatrixPilot/wiki/images/udb_coords_fig3.jpg' />
 
 Distances along the X axis and Y axis are measured in meters from the location where the plane first acquired a GPS location. This is usually the place where the plane’s UAV DevBoard is started up on the airfield. Note that the X Axis of <b>UAV DevBoard – Earth</b> is reversed when compared to <b>Aviation Convention – Earth</b>.<br>
 <br>
@@ -51,7 +51,7 @@ Angles in the UAV DevBoard system are measured in the mathematical convention of
 <br>
 <h2>GPS CONVENTION – LAT/LON</h2>
 
-<img src='http://gentlenav.googlecode.com/svn/wiki/images/udb_coords_fig4.jpg' />
+<img src='https://github.com/MatrixPilot/MatrixPilot/wiki/images/udb_coords_fig4.jpg' />
 
 This coordinate system is the normal navigational convention used by shipping and aircraft since the seventeenth century. We use it because we receive positional information from the Global Positioning System (GPS) in this format.<br>
 <br>
@@ -131,7 +131,7 @@ That vector, in order to be useful for pointing the camera on the plane, needs t
 <br>
 For a vector, that simply means swapping the signs of the X axis and the Z axis. The figure below shows this quite clearly.<br>
 <br>
-<img src='http://gentlenav.googlecode.com/svn/wiki/images/udb_coords_fig5.jpg' />
+<img src='https://github.com/MatrixPilot/MatrixPilot/wiki/images/udb_coords_fig5.jpg' />
 
 To convert from the <b>Aviation Convention - Earth</b> convention to the <b>UAV DevBoard - Earth</b>, values of Y remain the same. Values of X must be negated (The X axis of the plane is opposite to that of the ground). Values for Z must also be negated.<br>
 <br>
