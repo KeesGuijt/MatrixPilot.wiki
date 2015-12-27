@@ -14,7 +14,7 @@ Why 4? In summary, it is because UAV DevBoard has been a learning journey for th
 
 ## AVIATION CONVENTION – AIRPLANE
 
-![https://github.com/MatrixPilot/MatrixPilot/wiki/udb_coords_fig1.jpg](https://github.com/MatrixPilot/MatrixPilot/wiki/udb_coords_fig1.jpg)
+![https://github.com/MatrixPilot/MatrixPilot/wiki/images/udb_coords_fig1.jpg](https://github.com/MatrixPilot/MatrixPilot/wiki/images/udb_coords_fig1.jpg)
 
 We use a variation of the aviation convention for the coordinates for vectors measured in the frame of reference of the plane, such as accelerometer and gyro signals. It is not exactly the same as the standard aviation convention. It came out the way simply because the design of the board included X and Y arrow labels that agreed with the mounting of the three-axis accelerometer on the board. Since then, we discovered that the industry standard aviation convention is rotated 90 degrees from the aviation convention used in the UAV DevBoard firmware.
 
