@@ -14,7 +14,6 @@ If you follow this route - then a number of us on in the discussion group can su
 
 Then follow the wiring instructions for the 4 wires on the enclosed jpeg picture. Please note that you will have to de-solder a solder blob on the board - as shown in the picture (and shown on the Sparkfun [schematic](http://www.sparkfun.com/datasheets/BreakoutBoards/FT232RL-Breakout-Schematic.pdf) at location SJ2.)
 
-<a href='http://www.youtube.com/watch?feature=player_embedded&v=jiyON1ESklk' target='_blank'><img src='http://img.youtube.com/vi/jiyON1ESklk/0.jpg' width='425' height=344 /></a>
 
 <a href='https://github.com/MatrixPilot/MatrixPilot/wiki/images/wiring_serial_link_v3.jpg' target='_blank'><img src='https://github.com/MatrixPilot/MatrixPilot/wiki/images/wiring_serial_link_v3.jpg' width='425' height=344 /></a>
 
