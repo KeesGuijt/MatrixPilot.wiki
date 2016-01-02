@@ -14,8 +14,9 @@ If you follow this route - then a number of us on in the discussion group can su
 
 Then follow the wiring instructions for the 4 wires on the enclosed jpeg picture. Please note that you will have to de-solder a solder blob on the board - as shown in the picture (and shown on the Sparkfun [schematic](http://www.sparkfun.com/datasheets/BreakoutBoards/FT232RL-Breakout-Schematic.pdf) at location SJ2.)
 
-https://github.com/MatrixPilot/MatrixPilot/wiki/images/wiring_serial_link_v3.jpg
-(https://github.com/MatrixPilot/MatrixPilot/wiki/images/wiring_serial_link_v3.jpg)
+<a href='http://www.youtube.com/watch?feature=player_embedded&v=jiyON1ESklk' target='_blank'><img src='http://img.youtube.com/vi/jiyON1ESklk/0.jpg' width='425' height=344 /></a>
+
+<a href='https://github.com/MatrixPilot/MatrixPilot/wiki/images/wiring_serial_link_v3.jpg' target='_blank'><img src='https://github.com/MatrixPilot/MatrixPilot/wiki/images/wiring_serial_link_v3.jpg' width='425' height=344 /></a>
 
 You will then need the FTDI windows driver for the USB serial card. There are several types. I used the "Virtual Comms Port" drivers which present the USB serial card as an old fashioned Windows Comms Port - usually Comm 6 or 7 under Windows XP depending on what other devices you have installed. That driver can be found here on [this page at FTDI](http://www.ftdichip.com/Drivers/VCP.htm). I used the setup executable for Windows XP from that page. I've not linked to it directly as it is a .exe file.
 
