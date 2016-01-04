@@ -1,55 +1,51 @@
-# UAV Dev Board
-![https://dlnmh9ip6v2uc.cloudfront.net//images/products/1/1/7/0/3/11703-01a.jpg](https://dlnmh9ip6v2uc.cloudfront.net//images/products/1/1/7/0/3/11703-01a.jpg)
+Welcome to this MatrixPilot glider add-on wiki!
 
-The UAV Dev Board, originally designed by Bill Premerlani, is an IMU-based development platform for building controllers for Unmanned Aerial Vehicles.  This site hosts the development of UAV code that runs on this board, allowing it to stabilize an airplane, maintain altitude, and navigate to specific locations, or back to the launch site.
+Goal: to support a Local Endurance Thermalling mission in MP
 
-You can [buy a UAV Dev Board from Spark Fun](https://www.sparkfun.com/products/11703).
+Please check: 
+- http://diydrones.com/forum/topics/atv-autonomous-thermalling?xg_source=activity
+- https://groups.google.com/forum/#!forum/uavdevboard
 
-You can also [buy an AUAV3 Dev Board from Nick Arsov](http://www.arsovtech.com).
+!!!!!   The code is public and free to use   !!!!!
 
-If you buy a UAV Dev Board, and are interested in hearing about upcoming changes, or want to participate in or influence future development, we strongly urge you to join the [UAV Dev Board Discussion List](http://groups.google.com/group/uavdevboard).
+Most functions are implemented in LOGO, and some in custom C code. I tried to use standard MP options were possible, wrote C code where I had to.
 
-There is a large amount of historical information about this project on the original community platform on the [DIY Drones site](http://diydrones.com/page/uav-devboard).
+This is my LOGO script for what I like to call an ATV L.E.T. - mission (Local Endurance Thermalling).
 
+ flightplan-logo.h                  LET Local Endurance Thermallling mission script
 
-## News!
-**Helical Turns Prototype Branch Ready For Beta Testing - Wed 3 June 2015**
-
-Bill Premerlani has researched and implemented new mathematics for controlling a plane. Helical Turns provides full "Fly By Wire" capability. The Maths is elegant and caters for any orientation. The new algorithm takes account of the required angle of attack and trim values with a feedforward mechanism that makes turns sharp and accurate for both normal and inverted flight.The intention is to merge Helical Turns into trunk (master) over the coming months.
-
-**MatrixPilot 4.0 - Thursday, July 18, 2013**
-
-This release includes support for SparkFun's UDB4 and UDB5 boards, and Nick Arsov's AUAV3.  Other improvements include cleaner navigation, better cross-tracking, and lower power consumption.
-
-Note that starting with MatrixPilot 4.0, we no longer includes support for older UDB boards.  But fear not, there will continue to be MatrixPilot 3.x updates to backport important improvements to the older boards.
+some explanation is included:
 
 
-**DIY Drones T3-2 Competition Success ! - Saturday, March 10th, 2012**
+This script performs a LET (Local Endurance Thermalling) mission
+It does geofencing, motor climbs and thermalling
+The program navigates the area randomly to search for rising air.
+The program detects and then moves the glider to the center of thermals, even if the thermals drift downwind.
+The script has two similar sets of scripts, for two main program flows "gliding" and "motor climb"
+This is needed to remember a motorclimb was started in case of an interruption (there is no method to read a flag in LOGO)
+Two types of geofences are used: normal geofence and wind geofence
+The wind geofence allows for optimisation of the position of the glider, to have enough space to thermal if rising air is found.
+the wind geofence is only enforced if no thermals are found
+the soft geofences are smaller in size and are intended to position the aircraft in the geofence, crossing the bigger (real) geofence should be a rare event
+The motor is controlled to maintain altitude when no thermals are found.
+The fixed throttle climbrate is optimized for longer flights. The motor is stopped when too much sink or much lift is encountered, to preserve battery power.
+multiple smaller subroutines are used to allow recording as waypoints in telemetry for debugging
+'Check' routines have an even number, odd numbered subroutines (actions) will be logged as waypoint
+'Forward' commands are usualy timed to last about 1 sec
+Gps data is used to measure altitude and climbrate
+Glide speed control is selected by LOGO (slow, normal and fast). Flaps (camber) is controlled simultaneously (F4,F0 or F-4)
 
-Two entries using the UDB and MatrixPilot were in the winning 4 which were "tied" for the [the automatic takeoff and landing competition](http://diydrones.com/profiles/blogs/announcing-t3-2-round-two-the-autotakeoff-and-landing-round?id=705844%3ABlogPost%3A752867&page=2#comments). Congratulations to Phil Giacalone for a super automatic flight. In the previous competition for racing around a "figure of 8", Riccardo Kuebler came 2nd, and Phil Giacalone came 3rd. UDB MatrixPIlot took 5 of the top 12 places.
+I combined the new helical turns code with some features to
+support a new AIRFRAME: AIRFRAME_GLIDER. Specifically to make autonomous glider landings possible without a motor. Before I was using brakes to limit altitude when in thermals. Now i use brakes to loose altitude when on a glideslope.
+I took the motor control logic and hacked it to control brakes. Then i needed a nice way to integrate this with LOGO.
+To my surprise, it can be done using only SET_ALT() and the F_LAND flag.
+After that i realised that while model crashes can happen sometimes, most damage is caused when the model is allowed
+to accelerate until it meets some unforgiving surface. Overspeed protection can prevent much damage in some cases. It uses the desiredSpeed
+variable and starts braking when aispeed gets above 150% of desiredSpeed.
+With the AIRFRAME_GLIDER i added a LOGO landing example script. It requires the WIND_FROM_ANGLE() command.
+The automatic landing script for LOGO allows to connect to the correct landing circuit, even if wind has shifted after a long flight.
+Depending on the situation of your flying field, you can script left or right circuits for multiple wind directions.
+If there is some charge left, it can use the motor to climb a little first, or use brakes to descend to the starting point of the circuit. The phases of
+the circuit are Downwind, Base and Final. Flareing is not implemented (landing is usually soft enough).
 
-
-**[More News...](News)**
-
-
-## Hardware Specifications
-The UDB5 (UAV Development Board version 5) comes populated with a dsPIC33FJ256 CPU, and the MPU-6000, a MEMS 3-axis gyroscope and 3-axis accelerometer. The on-board Invensense gyro has enough vibration tolerance to be used in RC heli applications.
-
-It is intended for the do-it-yourselfer. By itself, it can be used to develop a three axis IMU controller. With the addition of a GPS receiver, it can be used to develop a UAV controller for an RC car, plane, or boat.  All firmware versions are compatible with the [EM406 GPS](http://www.sparkfun.com/commerce/product_info.php?products_id=465).  The new MatrixPilot firmware can also use the [uBlox 5H GPS](http://store.diydrones.com/ProductDetails.asp?ProductCode=SPK-GPS-GS407), and the [MediaTek GPS](http://store.diydrones.com/MediaTek_MT3329_GPS_10Hz_Adapter_Basic_p/mt3329-02.htm), but the developers currently recommend using either the [EM406](http://www.sparkfun.com/commerce/product_info.php?products_id=465) or the [MediaTek](http://store.diydrones.com/MediaTek_MT3329_GPS_10Hz_Adapter_Basic_p/mt3329-02.htm).
-
-
-## Already Have a UAV Dev Board?
-  * [Join the uavdevboard google group to follow the latest development](http://groups.google.com/group/uavdevboard)
-  * [Get set up to program your UAV Dev Board with the latest firmware (PDF)](http://gentlenav.googlecode.com/files/PICProgrammingGettingStarted.pdf)
-  * [How to get your UAV Dev Board set up, installed, and connected to the rest of your hardware](HowToInstall)
-  * [How to configure the firmware for your plane](HowToConfigure)
-  * [Troubleshooting problems with your UAV Dev Board](Troubleshooting)
-  * [Contribute to the project](HowToContribute)
-
-
-## Related Projects and Sites
-
-  * [Buy a UAV Dev Board from SparkFun](https://www.sparkfun.com/)
-  * [MediaTek GPS](http://store.diydrones.com/MediaTek_MT3329_GPS_10Hz_Adapter_Basic_p/mt3329-02.htm)
-  * [EM406 GPS](http://www.sparkfun.com/commerce/product_info.php?products_id=465)
-  * [DIY Drones Community](http://diydrones.com/)
+Enjoy.
