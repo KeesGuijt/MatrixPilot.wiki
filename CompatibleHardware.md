@@ -25,4 +25,5 @@ Here is a list of compatible and optional hardware that works with the UAVDevBoa
   * [Remzibi Connection](RemzibiConnection)
   * [OpenLog Connection](OpenLogConnection)
   * [Magnetometer Connection](MagnetometerConnections)
+  * [Barometer Connection](BarometerConnections) 
   * [microSD Memory Card Socket Connection](microSDConnections)
